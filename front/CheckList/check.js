@@ -96,17 +96,48 @@ async function renderAtiv(setor) {
   if (result.status != 200) {
     return (tarefas.innerText = "Nenhuma atividade registrada");
   }
+
+  
+
+
+
   resultados.forEach((m) => {
+
+    const date = new Date(m.data_requisicao);
+    const options = {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      timeZone: "UTC",
+    };
+    const dataFormatada = date.toLocaleDateString("pt-BR", options);
+
+    const prazo = new Date(m.prazo);
+    const prazoFormatado = prazo.toLocaleDateString("pt-BR", options);
+
+    
     const caixa = document.createElement("div");
     caixa.classList = "tarefas";
     caixa.innerHTML = `
       <p>${m.funcao}</p>
-      <p>${m.data_requisicao}</p>
+      <p>${dataFormatada}</p>
       <p>${m.destinatario_req}</p>
       <p>${m.localizacao}</p>
-      <p>${m.prazo}</p>
+      <p>${prazoFormatado}</p>
     `;
+    
+    if(m.nivel_urgencia == 'Normal'){
+      caixa.style.backgroundColor = 'rgba(253, 253, 84, 0.59)'
+    }
+    if(m.nivel_urgencia == 'Não Urgente'){
+      caixa.style.backgroundColor = 'rgba(58, 253, 87, 0.59)'
+    }
+    if(m.nivel_urgencia == 'Urgente'){
+      caixa.style.backgroundColor = 'rgba(255, 71, 71, 0.59)'
+    }
+    
     tarefas.appendChild(caixa);
+
   });
 }
 

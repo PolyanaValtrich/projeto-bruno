@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const Cargo = document.querySelector  ("#selectCargo")
   const change = document.querySelector(".toggleSenha");
 
+
   buttonEntrar.addEventListener("click", async () => {
     let senha = pass.value;
     let email = mail.value;
@@ -53,12 +54,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const senha = document.querySelector("#senha")
   if(senha.getAttribute('type') == 'password' || senhaCriada.getAttribute('type' == 'password')){
     senha.setAttribute('type', 'text')
+    senhaCriada.setAttribute('type', 'text')
   } else{
     senha.setAttribute('type','password')
+    senhaCriada.setAttribute('type','password')
   }
   
 })
-
-
-
 });

@@ -5,11 +5,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const salvar = document.getElementById("bsave");
   const cancelar = document.getElementById("bcancel");
   const vazio = document.querySelector('.vazia')
+  const sair = document.getElementById("sair")
 
   salvar.addEventListener("click", async () => {
     const senha = passAtual.value;
     const senha_N = novaPass.value;
-    const confirma = confirmPass
+    const confirma = confirmPass.value
     const id_usuario = localStorage.getItem("id_usuario")
 
     if(senha_N != confirma){
@@ -37,7 +38,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 cancelar.addEventListener("click", async () => {
   window.location.href = '../Inicial/inicio.html'
-
 })
+
+sair.addEventListener("click", () => {
+  localStorage.clear()
+  window.location.href = '../Index/index.html'
+})
+
+
+
 
 });
