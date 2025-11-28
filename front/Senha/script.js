@@ -19,8 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    const res = await fetch("http://192.168.1.22:3000/mudarSenha", {
-      method: "PUT",
+    const res = await fetch("http://192.168.1.22:3000/mudarSenha", { // faz uma requisição para a URL fornecida
+      method: "PUT", //atualizar 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         senha,
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         id_usuario
       }),
     });
-    if(res.status==201){
+    if(res.status==201){ 
         const div = document.createElement('div');
         div.innerText = 'Cadastro realizado';
         vazio.appendChild(div);

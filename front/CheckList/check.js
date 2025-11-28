@@ -3,18 +3,18 @@ const id_usuario = localStorage.getItem("id_usuario");
 const desfazer = document.getElementById("desfazer");
 const responsavel = document.getElementById("responsavel");
 
-// Quando clicar no botão "Histórico", abre o painel
-const btnHistorico = document.querySelector(
-  '#icon img[alt="config"]' //pega o img dentro do id icon que tem alt config
-).parentElement; //pega o elemento pai que é o botão
-btnHistorico.addEventListener("click", () => { //adiciona o evento de clique
-  document.getElementById("painelHistorico").classList.add("ativo"); //adiciona a classe ativo ao painel
-});
+// // Quando clicar no botão "Histórico", abre o painel
+// const btnHistorico = document.querySelector(
+//   '#icon img[alt="config"]' //pega o img dentro do id icon que tem alt config
+// ).parentElement; //pega o elemento pai que é o botão
+// btnHistorico.addEventListener("click", () => { //adiciona o evento de clique
+//   document.getElementById("painelHistorico").classList.add("ativo"); //adiciona a classe ativo ao painel
+// });
 
-// Função pra fechar o painel
-function fecharHistorico() { //função chamada no HTML
-  document.getElementById("painelHistorico").classList.remove("ativo"); //remove a classe ativo do painel
-}
+// // Função pra fechar o painel
+// function fecharHistorico() { //função chamada no HTML
+//   document.getElementById("painelHistorico").classList.remove("ativo"); //remove a classe ativo do painel
+// }
 
 const btnADClista = document.querySelector(".bot"); //botão de adicionar lista
 btnADClista.addEventListener("click", async () => { //adiciona o evento de clique
@@ -72,14 +72,14 @@ botoes.forEach((botao) => {
   });
 });
 
-function abrirabas(botaoClicado) {
-  botoes.forEach((b) => {
+function abrirabas(botaoClicado) { //função para abrir a aba
+  botoes.forEach((b) => { //para cada botão
     b.style.background = ""; // volta pro padrão
   });
-  botaoClicado.style.background = "#ffffffff";
-  botaoClicado.id == "Professor"
+  botaoClicado.style.background = "#ffffffff"; //muda a cor do botão clicado
+  botaoClicado.id == "Professor" 
     ? renderAtiv(botaoClicado.id) //chama a função para renderizar as atividades
-    : botaoClicado.id == "Secretaria" // 
+    : botaoClicado.id == "Secretaria" //
     ? renderAtiv(botaoClicado.id)
     : botaoClicado.id == "Direção"
     ? renderAtiv(botaoClicado.id)
@@ -96,7 +96,7 @@ async function renderAtiv(setor) {
   if (result.status != 200) {
     return (tarefas.innerText = "Nenhuma atividade registrada");
   }
-
+!
   resultados.forEach((m) => { //para cada tarefa
 
     const date = new Date(m.data_requisicao); //data da requisição
@@ -147,7 +147,7 @@ salvar.addEventListener("click", async () => {
   const urgencia = document.querySelector("#nivel").value;
   const prazo = document.querySelector("#prazo").value;
   const res = await fetch("http://192.168.1.22:3000/checklist", {
-    method: "POST",
+    method: "POST", 
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       funcao,
