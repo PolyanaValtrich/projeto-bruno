@@ -44,8 +44,4 @@ sair.addEventListener("click", () => {
   localStorage.clear()
   window.location.href = '../Index/index.html'
 })
-
-
-
-
 });
